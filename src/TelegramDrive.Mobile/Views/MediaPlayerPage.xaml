@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.MediaPlayerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:MediaPlayerViewModel"
+    Title="{Binding Title}"
+    BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+
+        <!-- Metadata & Offline Pin Header -->
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource SurfaceDark}"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12"
+            Padding="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                    <Label
+                        Text="{Binding Title}"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="1" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Label
+                            Text="{Binding MediaTypeLabel}"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Text="{Binding SizeText}"
+                            FontSize="12"
+                            TextColor="{StaticResource TextSecondary}"
+                            VerticalOptions="Center" />
+                        <Border
+                            IsVisible="{Binding IsOfflinePinned}"
+                            BackgroundColor="#2222C55E"
+                            Stroke="{StaticResource Success}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 6"
+                            Padding="6,2"
+                            VerticalOptions="Center">
+                            <Label
+                                Text="Çevrimdışı"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource Success}" />
+                        </Border>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="1"
+                    Text="{Binding PinActionText}"
+                    Command="{Binding ToggleOfflinePinCommand}"
+                    IsEnabled="{Binding CanTogglePin}"
+                    BackgroundColor="{StaticResource SurfaceElevated}"
+                    FontSize="12"
+                    Padding="12,8"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Offline Pin Progress -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            IsVisible="{Binding IsPinBusy}"
+            Spacing="4">
+            <Label
+                Text="Çevrimdışı kullanım için indiriliyor ve çözülüyor..."
+                FontSize="11"
+                TextColor="{StaticResource TextSecondary}" />
+            <ProgressBar
+                Progress="{Binding PinProgress}"
+                ProgressColor="{StaticResource Primary}" />
+        </VerticalStackLayout>
+
+        <!-- Live Telegram FLOOD_WAIT Rate Limit Banner -->
+        <Border
+            Grid.Row="2"
+            IsVisible="{Binding IsRateLimited}"
+            BackgroundColor="#2AF59E0B"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 10"
+            Padding="12,8">
+            <HorizontalStackLayout Spacing="8">
+                <Label
+                    Text="⏳"
+                    FontSize="14"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="{Binding FloodWaitText}"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Warning}"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Media Viewport (Video / Audio / Image) -->
+        <Border
+            Grid.Row="3"
+            BackgroundColor="Black"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12"
+            Padding="0">
+            <Grid>
+                <toolkit:MediaElement
+                    x:Name="Player"
+                    Source="{Binding MediaUrl}"
+                    IsVisible="{Binding IsStreamMedia}"
+                    ShouldAutoPlay="True"
+                    ShouldShowPlaybackControls="True"
+                    ShouldKeepScreenOn="True"
+                    Aspect="AspectFit"
+                    BackgroundColor="Black"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+
+                <!-- Audio Visual Backdrop (pass-through so MediaElement controls remain interactive) -->
+                <VerticalStackLayout
+                    IsVisible="{Binding IsAudio}"
+                    InputTransparent="True"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="10"
+                    Padding="24">
+                    <Label
+                        Text="🎵"
+                        FontSize="56"
+                        HorizontalOptions="Center" />
+                    <Label
+                        Text="{Binding Title}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="2" />
+                </VerticalStackLayout>
+
+                <!-- Image Viewer -->
+                <Image
+                    Source="{Binding MediaUrl}"
+                    IsVisible="{Binding IsImage}"
+                    Aspect="AspectFit"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+
+                <!-- Loading Overlay -->
+                <VerticalStackLayout
+                    IsVisible="{Binding IsBusy}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="10">
+                    <ActivityIndicator
+                        IsRunning="{Binding IsBusy}"
+                        Color="{StaticResource Primary}"
+                        HeightRequest="36"
+                        WidthRequest="36" />
+                    <Label
+                        Text="Akış hazırlanıyor..."
+                        FontSize="13"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <!-- Error Overlay -->
+                <Border
+                    IsVisible="{Binding HasError}"
+                    BackgroundColor="#CC0F172A"
+                    Stroke="{StaticResource Danger}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="16"
+                    Margin="20"
+                    VerticalOptions="Center">
+                    <Label
+                        Text="{Binding ErrorMessage}"
+                        TextColor="{StaticResource Danger}"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

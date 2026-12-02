@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    Title="Ayarlar">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Vault Status & Lock Action Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Kasa Durumu" Style="{StaticResource M3TitleLabel}" />
+                            <Label Text="{Binding VaultStatusText}" Style="{StaticResource M3SubtitleLabel}" />
+                        </VerticalStackLayout>
+                        <Border
+                            Grid.Column="1"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="10,4"
+                            VerticalOptions="Center"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsVaultUnlocked}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label
+                                Text="Kilitli"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsVaultUnlocked}" Value="True">
+                                        <Setter Property="Text" Value="Açık" />
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+                    </Grid>
+
+                    <Button
+                        Text="Kasayı Kilitle"
+                        Style="{StaticResource M3DangerButton}"
+                        Command="{Binding LockVaultCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Material 3 Theme Selector Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Görünüm (Material 3)" Style="{StaticResource M3TitleLabel}" />
+                        <Label Text="Uygulama temasını sistem ayarına göre veya manuel olarak seçin." Style="{StaticResource M3SubtitleLabel}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button
+                            Grid.Column="0"
+                            Text="Sistem"
+                            Style="{StaticResource M3OutlinedButton}"
+                            Command="{Binding SelectThemeCommand}"
+                            CommandParameter="System">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="System">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                    <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Açık"
+                            Style="{StaticResource M3OutlinedButton}"
+                            Command="{Binding SelectThemeCommand}"
+                            CommandParameter="Light">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="Light">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                    <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button
+                            Grid.Column="2"
+                            Text="Koyu"
+                            Style="{StaticResource M3OutlinedButton}"
+                            Command="{Binding SelectThemeCommand}"
+                            CommandParameter="Dark">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="Dark">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                    <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Security & Biometric / Auto-Lock Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Güvenlik ve Kilit" Style="{StaticResource M3TitleLabel}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Biyometrik Kilit Açma" FontSize="15" FontAttributes="Bold" />
+                            <Label Text="Parmak izi veya yüz tanıma ile kasayı hızlıca açın." Style="{StaticResource M3CaptionLabel}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IsBiometricUnlockEnabled}" />
+                    </Grid>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Otomatik Kilitleme" FontSize="15" FontAttributes="Bold" />
+                            <Label Text="Uygulama arka plana alındığında belirlenen süre sonunda kilitle." Style="{StaticResource M3CaptionLabel}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IsAutoLockEnabled}" />
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="8" IsEnabled="{Binding IsAutoLockEnabled}">
+                        <Label Text="Otomatik Kilit Süresi (Dakika)" Style="{StaticResource M3SubtitleLabel}" />
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                            <Button
+                                Grid.Column="0"
+                                Text="0 dk"
+                                Style="{StaticResource M3OutlinedButton}"
+                                Padding="8,8"
+                                Command="{Binding SelectAutoLockTimeoutCommand}"
+                                CommandParameter="0">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding SelectedAutoLockMinutes}" Value="0">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                        <Setter Property="BorderWidth" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Grid.Column="1"
+                                Text="1 dk"
+                                Style="{StaticResource M3OutlinedButton}"
+                                Padding="8,8"
+                                Command="{Binding SelectAutoLockTimeoutCommand}"
+                                CommandParameter="1">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding SelectedAutoLockMinutes}" Value="1">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                        <Setter Property="BorderWidth" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Grid.Column="2"
+                                Text="5 dk"
+                                Style="{StaticResource M3OutlinedButton}"
+                                Padding="8,8"
+                                Command="{Binding SelectAutoLockTimeoutCommand}"
+                                CommandParameter="5">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding SelectedAutoLockMinutes}" Value="5">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                        <Setter Property="BorderWidth" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Grid.Column="3"
+                                Text="15 dk"
+                                Style="{StaticResource M3OutlinedButton}"
+                                Padding="8,8"
+                                Command="{Binding SelectAutoLockTimeoutCommand}"
+                                CommandParameter="15">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding SelectedAutoLockMinutes}" Value="15">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+                                        <Setter Property="BorderWidth" Value="0" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Thumbnail Cache Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Küçük Resim Önbelleği" Style="{StaticResource M3TitleLabel}" />
+                        <Label Text="{Binding ThumbnailCacheSummary}" Style="{StaticResource M3SubtitleLabel}" />
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Küçük Resim Önbelleğini Temizle"
+                        Style="{StaticResource M3TonalButton}"
+                        Command="{Binding ClearThumbnailCacheCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Telegram Rate-Limit Status Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label Grid.Column="0" Text="Telegram API Hız Sınırı" Style="{StaticResource M3TitleLabel}" VerticalOptions="Center" />
+                        <Border
+                            Grid.Column="1"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="10,4"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsRateLimited}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource WarningContainerLight}, Dark={StaticResource WarningContainerDark}}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label
+                                Text="Hazır"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRateLimited}" Value="True">
+                                        <Setter Property="Text" Value="Beklemede" />
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+                    </Grid>
+
+                    <Label Text="{Binding RateLimitStatusText}" Style="{StaticResource M3SubtitleLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- GitHub Updates Card -->
+            <Border Style="{StaticResource M3Card}" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label Grid.Column="0" Text="Uygulama Güncellemeleri (GitHub)" Style="{StaticResource M3TitleLabel}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding CurrentVersionText}" Style="{StaticResource M3CaptionLabel}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Label Text="{Binding UpdateStatusText}" Style="{StaticResource M3SubtitleLabel}" />
+
+                    <ProgressBar
+                        Progress="{Binding UpdateDownloadProgress}"
+                        IsVisible="{Binding IsDownloadingUpdate}" />
+
+                    <VerticalStackLayout Spacing="8">
+                        <Button
+                            Text="Güncellemeleri Denetle"
+                            Style="{StaticResource M3TonalButton}"
+                            Command="{Binding CheckForUpdatesCommand}" />
+                        <Button
+                            Text="APK İndir ve Güncelle"
+                            IsVisible="{Binding IsUpdateAvailable}"
+                            Command="{Binding DownloadAndInstallUpdateCommand}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Feedback Message -->
+            <Label
+                Text="{Binding StatusMessage}"
+                Style="{StaticResource M3CaptionLabel}"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

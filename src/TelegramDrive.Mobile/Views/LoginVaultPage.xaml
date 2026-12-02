@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.LoginVaultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:TelegramDrive.Mobile.Converters"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:LoginVaultViewModel"
+    Title="Giriş ve Kasa"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#0F172A}">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+        <Color x:Key="M3Primary">#0284C7</Color>
+        <Color x:Key="M3PrimaryLight">#38BDF8</Color>
+        <Color x:Key="M3SurfaceLight">#FFFFFF</Color>
+        <Color x:Key="M3SurfaceDark">#1E293B</Color>
+        <Color x:Key="M3ContainerLight">#F1F5F9</Color>
+        <Color x:Key="M3ContainerDark">#334155</Color>
+        <Color x:Key="M3OutlineLight">#CBD5E1</Color>
+        <Color x:Key="M3OutlineDark">#475569</Color>
+        <Color x:Key="M3TextPrimaryLight">#0F172A</Color>
+        <Color x:Key="M3TextPrimaryDark">#F8FAFC</Color>
+        <Color x:Key="M3TextSecondaryLight">#475569</Color>
+        <Color x:Key="M3TextSecondaryDark">#94A3B8</Color>
+
+        <Style x:Key="M3CardStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource M3SurfaceLight}, Dark={StaticResource M3SurfaceDark}}" />
+            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource M3OutlineLight}, Dark={StaticResource M3OutlineDark}}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+
+        <Style x:Key="M3EntryContainerStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource M3ContainerLight}, Dark={StaticResource M3ContainerDark}}" />
+            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource M3OutlineLight}, Dark={StaticResource M3OutlineDark}}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <Setter Property="Padding" Value="12,4" />
+        </Style>
+
+        <Style x:Key="M3EntryStyle" TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource M3TextPrimaryLight}, Dark={StaticResource M3TextPrimaryDark}}" />
+            <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+
+        <Style x:Key="M3PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource M3Primary}, Dark={StaticResource M3Primary}}" />
+            <Setter Property="TextColor" Value="#FFFFFF" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HeightRequest" Value="48" />
+        </Style>
+
+        <Style x:Key="M3TonalButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E0F2FE, Dark=#0C4A6E}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#0369A1, Dark=#BAE6FD}" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="46" />
+        </Style>
+
+        <Style x:Key="M3TextButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource M3Primary}, Dark={StaticResource M3PrimaryLight}}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HeightRequest" Value="40" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,28" Spacing="16" MaximumWidthRequest="520">
+
+            <!-- Brand & Step Header -->
+            <VerticalStackLayout Spacing="8">
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Border
+                        BackgroundColor="{AppThemeBinding Light=#E0F2FE, Dark=#0C4A6E}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        WidthRequest="42"
+                        HeightRequest="42">
+                        <Label
+                            Text="🔐"
+                            FontSize="20"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                        <Label
+                            Text="TelegramDrive"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextPrimaryLight}, Dark={StaticResource M3TextPrimaryDark}}" />
+                        <Label
+                            Text="Zero-Knowledge Şifreli Bulut Kasası"
+                            FontSize="12"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                    <Label
+                        Grid.Column="0"
+                        Text="{Binding StepTitle}"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light={StaticResource M3TextPrimaryLight}, Dark={StaticResource M3TextPrimaryDark}}"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="{AppThemeBinding Light=#E0F2FE, Dark=#1E3A8A}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="10,4">
+                        <Label
+                            Text="{Binding StepNumber, StringFormat='Adım {0} / 5'}"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=#0369A1, Dark=#93C5FD}" />
+                    </Border>
+                </Grid>
+
+                <ProgressBar
+                    Progress="{Binding StepProgress}"
+                    ProgressColor="{AppThemeBinding Light={StaticResource M3Primary}, Dark={StaticResource M3PrimaryLight}}"
+                    BackgroundColor="{AppThemeBinding Light=#E2E8F0, Dark=#334155}" />
+
+                <Label
+                    Text="{Binding StepSubtitle}"
+                    FontSize="13"
+                    TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+            </VerticalStackLayout>
+
+            <!-- Live FloodWait Banner -->
+            <Border
+                IsVisible="{Binding IsFloodWaitActive}"
+                BackgroundColor="{AppThemeBinding Light=#FEF3C7, Dark=#451A03}"
+                Stroke="{AppThemeBinding Light=#F59E0B, Dark=#B45309}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="14,10">
+                <Label
+                    Text="{Binding FloodWaitText}"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#92400E, Dark=#FCD34D}" />
+            </Border>
+
+            <!-- Step 1: API_ID & API_HASH or config.json Import -->
+            <Border
+                IsVisible="{Binding IsApiConfigStep}"
+                Style="{StaticResource M3CardStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <Button
+                        Text="Masaüstü config.json İçe Aktar"
+                        Style="{StaticResource M3TonalButtonStyle}"
+                        Command="{Binding ImportConfigJsonCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <!-- DPAPI / Manual Hash Warning -->
+                    <Border
+                        IsVisible="{Binding HasWarning}"
+                        BackgroundColor="{AppThemeBinding Light=#FEF3C7, Dark=#451A03}"
+                        Stroke="{AppThemeBinding Light=#F59E0B, Dark=#B45309}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12">
+                        <Label
+                            Text="{Binding WarningMessage}"
+                            FontSize="12"
+                            TextColor="{AppThemeBinding Light=#92400E, Dark=#FDE68A}" />
+                    </Border>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="API_ID"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                        <Border Style="{StaticResource M3EntryContainerStyle}">
+                            <Entry
+                                Style="{StaticResource M3EntryStyle}"
+                                Keyboard="Numeric"
+                                Placeholder="Örn: 12345678"
+                                Text="{Binding ApiIdText}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="API_HASH"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                        <Border Style="{StaticResource M3EntryContainerStyle}">
+                            <Entry
+                                Style="{StaticResource M3EntryStyle}"
+                                Placeholder="32 karakterlik Telegram API_HASH"
+                                Text="{Binding ApiHash}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Kaydet ve Devam Et"
+                        Style="{StaticResource M3PrimaryButtonStyle}"
+                        Command="{Binding SaveApiConfigCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Step 2: Phone Number -->
+            <Border
+                IsVisible="{Binding IsPhoneStep}"
+                Style="{StaticResource M3CardStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Telefon Numarası"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                        <Border Style="{StaticResource M3EntryContainerStyle}">
+                            <Entry
+                                Style="{StaticResource M3EntryStyle}"
+                                Keyboard="Telephone"
+                                Placeholder="+90 5xx xxx xx xx"
+                                Text="{Binding PhoneNumber}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Doğrulama Kodu Gönder"
+                        Style="{StaticResource M3PrimaryButtonStyle}"
+                        Command="{Binding SubmitPhoneNumberCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Button
+                        Text="API Bilgilerini Düzenle"
+                        Style="{StaticResource M3TextButtonStyle}"
+                        Command="{Binding EditApiConfigCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Step 3: Verification Code -->
+            <Border
+                IsVisible="{Binding IsVerificationCodeStep}"
+                Style="{StaticResource M3CardStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Telegram Doğrulama Kodu"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                        <Border Style="{StaticResource M3EntryContainerStyle}">
+                            <Entry
+                                Style="{StaticResource M3EntryStyle}"
+                                Keyboard="Numeric"
+                                Placeholder="5 haneli doğrulama kodu"
+                                Text="{Binding VerificationCode}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Kodu Doğrula"
+                        Style="{StaticResource M3PrimaryButtonStyle}"
+                        Command="{Binding SubmitVerificationCodeCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Button
+                        Text="Telefon Numarasını Değiştir"
+                        Style="{StaticResource M3TextButtonStyle}"
+                        Command="{Binding BackToPhoneStepCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Step 4: 2FA Password -->
+            <Border
+                IsVisible="{Binding IsTwoFactorStep}"
+                Style="{StaticResource M3CardStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="2FA Bulut Parolası"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                        <Border Style="{StaticResource M3EntryContainerStyle}">
+                            <Entry
+                                Style="{StaticResource M3EntryStyle}"
+                                IsPassword="True"
+                                Placeholder="İki adımlı doğrulama parolanız"
+                                Text="{Binding TwoFactorPassword}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="2FA Doğrula ve Devam Et"
+                        Style="{StaticResource M3PrimaryButtonStyle}"
+                        Command="{Binding SubmitTwoFactorPasswordCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Step 5: Master Password & Biometric Unlock -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsMasterPasswordStep}"
+                Spacing="14">
+
+                <!-- Quick Biometric Unlock Card -->
+                <Border
+                    IsVisible="{Binding CanUseBiometricUnlock}"
+                    Style="{StaticResource M3CardStyle}"
+                    BackgroundColor="{AppThemeBinding Light=#E0F2FE, Dark=#0C4A6E}"
+                    Stroke="{AppThemeBinding Light=#7DD3FC, Dark=#0284C7}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Hızlı Biyometrik Kilit Açma"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=#0C4A6E, Dark=#E0F2FE}" />
+                        <Label
+                            Text="Android Keystore üzerinde korunan kasa anahtarını parmak izi, yüz tanıma veya cihaz PIN'i ile açın."
+                            FontSize="12"
+                            TextColor="{AppThemeBinding Light=#0369A1, Dark=#BAE6FD}" />
+                        <Button
+                            Text="Biyometrik ile Kilidi Aç"
+                            Style="{StaticResource M3PrimaryButtonStyle}"
+                            Command="{Binding UnlockWithBiometricsCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Master Password Card -->
+                <Border Style="{StaticResource M3CardStyle}">
+                    <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                Text="Ana Kasa Parolası (Argon2id)"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                            <Border Style="{StaticResource M3EntryContainerStyle}">
+                                <Entry
+                                    Style="{StaticResource M3EntryStyle}"
+                                    IsPassword="True"
+                                    Placeholder="Ana kasa parolanızı girin"
+                                    Text="{Binding MasterPassword}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label
+                                    Text="Biyometrik Kilit Açmayı Etkinleştir"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource M3TextPrimaryLight}, Dark={StaticResource M3TextPrimaryDark}}" />
+                                <Label
+                                    Text="Yalnızca etkinleştirildiğinde parola Android Keystore içinde saklanır."
+                                    FontSize="11"
+                                    TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+                            </VerticalStackLayout>
+                            <Switch
+                                Grid.Column="1"
+                                IsToggled="{Binding EnableBiometricUnlock}"
+                                IsEnabled="{Binding IsBiometricAvailable}"
+                                OnColor="{AppThemeBinding Light={StaticResource M3Primary}, Dark={StaticResource M3PrimaryLight}}"
+                                VerticalOptions="Center" />
+                        </Grid>
+
+                        <Button
+                            Text="Kasayı Aç"
+                            Style="{StaticResource M3PrimaryButtonStyle}"
+                            Command="{Binding UnlockVaultCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Busy Indicator & Status / Error Feedback -->
+            <HorizontalStackLayout
+                IsVisible="{Binding IsBusy}"
+                Spacing="10"
+                HorizontalOptions="Center">
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    Color="{AppThemeBinding Light={StaticResource M3Primary}, Dark={StaticResource M3PrimaryLight}}"
+                    WidthRequest="22"
+                    HeightRequest="22" />
+                <Label
+                    Text="İşlem yapılıyor..."
+                    FontSize="13"
+                    VerticalOptions="Center"
+                    TextColor="{AppThemeBinding Light={StaticResource M3TextSecondaryLight}, Dark={StaticResource M3TextSecondaryDark}}" />
+            </HorizontalStackLayout>
+
+            <Border
+                IsVisible="{Binding HasStatusMessage}"
+                BackgroundColor="{AppThemeBinding Light=#ECFDF5, Dark=#064E3B}"
+                Stroke="{AppThemeBinding Light=#10B981, Dark=#059669}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="12">
+                <Label
+                    Text="{Binding StatusMessage}"
+                    FontSize="13"
+                    TextColor="{AppThemeBinding Light=#065F46, Dark=#A7F3D0}" />
+            </Border>
+
+            <Border
+                IsVisible="{Binding HasError}"
+                BackgroundColor="{AppThemeBinding Light=#FEF2F2, Dark=#450A0A}"
+                Stroke="{AppThemeBinding Light=#EF4444, Dark=#DC2626}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="12">
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    FontSize="13"
+                    TextColor="{AppThemeBinding Light=#991B1B, Dark=#FECACA}" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

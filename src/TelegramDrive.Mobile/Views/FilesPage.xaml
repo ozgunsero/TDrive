@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xaml-comp compile="true" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.FilesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:FilesViewModel"
+    Title="Dosyalar">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Eşitle" Command="{Binding SyncCommand}" />
+        <ToolbarItem Text="Yükle" Command="{Binding UploadMultipleFilesCommand}" />
+        <ToolbarItem Text="Yeni Klasör" Command="{Binding CreateFolderCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+
+        <!-- FloodWait banner -->
+        <Border
+            Grid.Row="0"
+            IsVisible="{Binding IsRateLimited}"
+            BackgroundColor="#26F59E0B"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12"
+            Padding="12,10">
+            <HorizontalStackLayout Spacing="8">
+                <Label
+                    Text="⏳"
+                    FontSize="15"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="{Binding FloodWaitText}"
+                    TextColor="{StaticResource Warning}"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    LineBreakMode="WordWrap" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Material 3 navigation & actions card -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{StaticResource SurfaceDark}"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 16"
+            Padding="12">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                    <Button
+                        Grid.Column="0"
+                        Text="↑"
+                        IsEnabled="{Binding CanNavigateUp}"
+                        Command="{Binding NavigateUpCommand}"
+                        BackgroundColor="{StaticResource SurfaceElevated}"
+                        CornerRadius="12"
+                        Padding="12,8" />
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                        <Label
+                            Text="{Binding CurrentFolderTitle}"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            LineBreakMode="TailTruncation" />
+                        <Label
+                            Text="{Binding CurrentPath}"
+                            FontSize="11"
+                            TextColor="{StaticResource TextSecondary}"
+                            LineBreakMode="HeadTruncation" />
+                    </VerticalStackLayout>
+
+                    <Button
+                        Grid.Column="2"
+                        Text="Eşitle"
+                        Command="{Binding SyncCommand}"
+                        BackgroundColor="{StaticResource SurfaceElevated}"
+                        CornerRadius="12"
+                        Padding="12,8" />
+
+                    <Button
+                        Grid.Column="3"
+                        Text="+ Yükle"
+                        Command="{Binding UploadMultipleFilesCommand}"
+                        BackgroundColor="{StaticResource PrimaryDark}"
+                        CornerRadius="12"
+                        Padding="12,8" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry
+                        Grid.Column="0"
+                        Placeholder="Yeni klasör adı..."
+                        Text="{Binding NewFolderName}"
+                        ReturnCommand="{Binding CreateFolderCommand}" />
+                    <Button
+                        Grid.Column="1"
+                        Text="+ Klasör"
+                        Command="{Binding CreateFolderCommand}"
+                        BackgroundColor="{StaticResource SurfaceElevated}"
+                        CornerRadius="12"
+                        Padding="12,8" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Search bar -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="{StaticResource SurfaceDark}"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 24"
+            Padding="4,0">
+            <SearchBar
+                Placeholder="Dosya veya klasör ara..."
+                Text="{Binding SearchQuery}"
+                TextColor="{StaticResource TextPrimary}"
+                PlaceholderColor="{StaticResource TextSecondary}"
+                CancelButtonColor="{StaticResource Primary}"
+                BackgroundColor="Transparent" />
+        </Border>
+
+        <!-- Status bar -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="4,0">
+            <Label
+                Grid.Column="0"
+                Text="{Binding StatusMessage}"
+                TextColor="{StaticResource TextSecondary}"
+                FontSize="12"
+                VerticalOptions="Center"
+                LineBreakMode="TailTruncation" />
+            <ActivityIndicator
+                Grid.Column="1"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary}"
+                HeightRequest="20"
+                WidthRequest="20" />
+        </Grid>
+
+        <!-- File & folder list -->
+        <RefreshView
+            Grid.Row="4"
+            IsRefreshing="{Binding IsBusy}"
+            Command="{Binding SyncCommand}">
+            <CollectionView
+                ItemsSource="{Binding Items}"
+                SelectionMode="Single"
+                SelectionChanged="OnFileSelectionChanged">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Spacing="6"
+                        Padding="24">
+                        <Label
+                            Text="📂"
+                            FontSize="36"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="Bu klasör boş veya eşleşen öğe yok."
+                            TextColor="{StaticResource TextSecondary}"
+                            FontSize="14"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FileItemViewModel">
+                        <SwipeView>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem
+                                        Text="{Binding PinActionText}"
+                                        BackgroundColor="{StaticResource Success}"
+                                        Invoked="OnPinSwipeInvoked" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem
+                                        Text="Adlandır"
+                                        BackgroundColor="{StaticResource PrimaryDark}"
+                                        Invoked="OnRenameSwipeInvoked" />
+                                    <SwipeItem
+                                        Text="Taşı"
+                                        BackgroundColor="{StaticResource SurfaceElevated}"
+                                        Invoked="OnMoveSwipeInvoked" />
+                                    <SwipeItem
+                                        Text="Paylaş"
+                                        BackgroundColor="{StaticResource SurfaceElevated}"
+                                        Invoked="OnShareSwipeInvoked" />
+                                    <SwipeItem
+                                        Text="Sil"
+                                        BackgroundColor="{StaticResource Danger}"
+                                        Invoked="OnDeleteSwipeInvoked" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border
+                                BackgroundColor="{StaticResource SurfaceDark}"
+                                Stroke="{StaticResource BorderDark}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12"
+                                Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="{StaticResource SurfaceElevated}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        HeightRequest="42"
+                                        WidthRequest="42"
+                                        VerticalOptions="Center">
+                                        <Label
+                                            Text="{Binding IconGlyph}"
+                                            FontSize="20"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <Label
+                                            Text="{Binding Name}"
+                                            FontSize="15"
+                                            FontAttributes="Bold"
+                                            LineBreakMode="TailTruncation" />
+                                        <Label
+                                            Text="{Binding Subtitle}"
+                                            FontSize="12"
+                                            TextColor="{StaticResource TextSecondary}"
+                                            LineBreakMode="TailTruncation" />
+                                        <ProgressBar
+                                            IsVisible="{Binding IsPinning}"
+                                            Progress="{Binding PinProgress}"
+                                            ProgressColor="{StaticResource Success}"
+                                            HeightRequest="4" />
+                                    </VerticalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                                        <Border
+                                            IsVisible="{Binding IsPinned}"
+                                            BackgroundColor="#2222C55E"
+                                            Stroke="{StaticResource Success}"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="6,3"
+                                            VerticalOptions="Center">
+                                            <Label
+                                                Text="📌"
+                                                FontSize="11"
+                                                TextColor="{StaticResource Success}" />
+                                        </Border>
+
+                                        <Border
+                                            IsVisible="{Binding IsPlayerSupported}"
+                                            BackgroundColor="#2238BDF8"
+                                            Stroke="{StaticResource Primary}"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="6,3"
+                                            VerticalOptions="Center">
+                                            <Label
+                                                Text="▶"
+                                                FontSize="11"
+                                                FontAttributes="Bold"
+                                                TextColor="{StaticResource Primary}" />
+                                        </Border>
+
+                                        <Button
+                                            Text="⋮"
+                                            Clicked="OnMoreActionsClicked"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource TextSecondary}"
+                                            FontSize="18"
+                                            Padding="4"
+                                            WidthRequest="34"
+                                            HeightRequest="34"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

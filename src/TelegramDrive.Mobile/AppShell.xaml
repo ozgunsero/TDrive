@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TelegramDrive.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:TelegramDrive.Mobile.Views"
+    Title="TelegramDrive">
+
+    <TabBar>
+        <ShellContent
+            Title="Dosyalar"
+            Route="files"
+            ContentTemplate="{DataTemplate views:FilesPage}" />
+
+        <ShellContent
+            Title="Galeri"
+            Route="gallery"
+            ContentTemplate="{DataTemplate views:GalleryPage}" />
+
+        <ShellContent
+            Title="Yedekleme"
+            Route="backup"
+            ContentTemplate="{DataTemplate views:BackupPage}" />
+
+        <ShellContent
+            Title="Ayarlar"
+            Route="settings"
+            ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+
+</Shell>

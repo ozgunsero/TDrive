@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xaml-comp compile="true" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.GalleryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:TelegramDrive.Mobile.Converters"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:GalleryViewModel"
+    Title="Galeri">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Eşitle" Command="{Binding RefreshCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+
+        <!-- FloodWait banner -->
+        <Border
+            Grid.Row="0"
+            IsVisible="{Binding IsRateLimited}"
+            BackgroundColor="#26F59E0B"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12"
+            Padding="12,10">
+            <HorizontalStackLayout Spacing="8">
+                <Label
+                    Text="⏳"
+                    FontSize="15"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="{Binding FloodWaitText}"
+                    TextColor="{StaticResource Warning}"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    LineBreakMode="WordWrap" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Vault unlock card when locked -->
+        <Border
+            Grid.Row="1"
+            IsVisible="{Binding IsVaultUnlocked, Converter={StaticResource InverseBoolConverter}}"
+            BackgroundColor="{StaticResource SurfaceDark}"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 16"
+            Padding="14">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Kasa Kilidi" FontSize="16" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry
+                        Grid.Column="0"
+                        Placeholder="Ana kasa parolası..."
+                        IsPassword="True"
+                        Text="{Binding VaultPassphrase}"
+                        ReturnCommand="{Binding UnlockVaultCommand}" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Kilidi Aç"
+                        CornerRadius="12"
+                        Command="{Binding UnlockVaultCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Search bar -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="{StaticResource SurfaceDark}"
+            Stroke="{StaticResource BorderDark}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 24"
+            Padding="4,0">
+            <SearchBar
+                Placeholder="Fotoğraf veya video ara..."
+                Text="{Binding SearchQuery}"
+                TextColor="{StaticResource TextPrimary}"
+                PlaceholderColor="{StaticResource TextSecondary}"
+                CancelButtonColor="{StaticResource Primary}"
+                BackgroundColor="Transparent" />
+        </Border>
+
+        <!-- Status bar -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="4,0">
+            <Label
+                Grid.Column="0"
+                Text="{Binding StatusMessage}"
+                TextColor="{StaticResource TextSecondary}"
+                FontSize="12"
+                VerticalOptions="Center"
+                LineBreakMode="TailTruncation" />
+            <Button
+                Grid.Column="1"
+                Text="Eşitle"
+                Command="{Binding RefreshCommand}"
+                BackgroundColor="{StaticResource SurfaceElevated}"
+                CornerRadius="12"
+                FontSize="12"
+                Padding="10,6" />
+            <ActivityIndicator
+                Grid.Column="2"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary}"
+                HeightRequest="22"
+                WidthRequest="22" />
+        </Grid>
+
+        <!-- 3-column media grid -->
+        <RefreshView
+            Grid.Row="4"
+            IsRefreshing="{Binding IsBusy}"
+            Command="{Binding RefreshCommand}">
+            <CollectionView
+                ItemsSource="{Binding MediaItems}"
+                SelectionMode="Single"
+                SelectionChanged="OnMediaSelectionChanged">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout
+                        Orientation="Vertical"
+                        Span="3"
+                        HorizontalItemSpacing="8"
+                        VerticalItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Spacing="6"
+                        Padding="24">
+                        <Label
+                            Text="🖼"
+                            FontSize="36"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="Henüz fotoğraf veya video bulunamadı."
+                            TextColor="{StaticResource TextSecondary}"
+                            FontSize="14"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GalleryTileItem">
+                        <Border
+                            BackgroundColor="{StaticResource SurfaceDark}"
+                            Stroke="{StaticResource BorderDark}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="128">
+                            <Grid>
+                                <Image
+                                    Source="{Binding ThumbnailPath}"
+                                    Aspect="AspectFill"
+                                    IsVisible="{Binding HasThumbnail}" />
+
+                                <Label
+                                    Text="{Binding ExtensionBadge}"
+                                    IsVisible="{Binding HasThumbnail, Converter={StaticResource InverseBoolConverter}}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <ActivityIndicator
+                                    IsRunning="{Binding IsLoadingThumbnail}"
+                                    IsVisible="{Binding IsLoadingThumbnail}"
+                                    Color="{StaticResource Primary}"
+                                    HeightRequest="20"
+                                    WidthRequest="20"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center" />
+
+                                <!-- Offline Pin badge -->
+                                <Border
+                                    IsVisible="{Binding IsPinned}"
+                                    BackgroundColor="#CC0F172A"
+                                    Stroke="{StaticResource Success}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="6,2"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="Start"
+                                    Margin="5">
+                                    <Label
+                                        Text="📌"
+                                        FontSize="10"
+                                        TextColor="{StaticResource Success}" />
+                                </Border>
+
+                                <!-- Video indicator badge -->
+                                <Border
+                                    IsVisible="{Binding IsVideo}"
+                                    BackgroundColor="#CC0F172A"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="6,2"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start"
+                                    Margin="5">
+                                    <Label
+                                        Text="▶"
+                                        FontSize="11"
+                                        TextColor="{StaticResource Primary}" />
+                                </Border>
+
+                                <!-- Bottom filename scrim -->
+                                <Border
+                                    BackgroundColor="#B30F172A"
+                                    StrokeThickness="0"
+                                    Padding="6,4"
+                                    VerticalOptions="End">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontSize="10"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

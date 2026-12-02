@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Telegram Brand & Material 3 Primary Tokens -->
+    <Color x:Key="Primary">#2AABEE</Color>
+    <Color x:Key="PrimaryDark">#1E96D1</Color>
+    <Color x:Key="PrimaryPressed">#1682B8</Color>
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="PrimaryContainerLight">#D8F1FF</Color>
+    <Color x:Key="PrimaryContainerDark">#0B4A6F</Color>
+    <Color x:Key="OnPrimaryContainerLight">#001E30</Color>
+    <Color x:Key="OnPrimaryContainerDark">#C2E8FF</Color>
+    <Color x:Key="Accent">#22D3EE</Color>
+
+    <!-- Material 3 Light Palette -->
+    <Color x:Key="BackgroundLight">#F4F7FA</Color>
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceVariantLight">#E8EEF5</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="OutlineLight">#CBD5E1</Color>
+    <Color x:Key="TextPrimaryLight">#0F172A</Color>
+    <Color x:Key="TextSecondaryLight">#475569</Color>
+
+    <!-- Material 3 Dark Palette -->
+    <Color x:Key="BackgroundDark">#0F172A</Color>
+    <Color x:Key="SurfaceDark">#1E293B</Color>
+    <Color x:Key="SurfaceVariantDark">#283548</Color>
+    <Color x:Key="SurfaceElevated">#334155</Color>
+    <Color x:Key="CardDark">#1E293B</Color>
+    <Color x:Key="OutlineDark">#334155</Color>
+    <Color x:Key="BorderDark">#475569</Color>
+    <Color x:Key="TextPrimaryDark">#F8FAFC</Color>
+    <Color x:Key="TextSecondaryDark">#94A3B8</Color>
+
+    <!-- Legacy Compatibility Aliases (used by existing XAML pages) -->
+    <Color x:Key="TextPrimary">#F8FAFC</Color>
+    <Color x:Key="TextSecondary">#94A3B8</Color>
+
+    <!-- Semantic Status Colors (Light & Dark) -->
+    <Color x:Key="Success">#22C55E</Color>
+    <Color x:Key="SuccessLight">#16A34A</Color>
+    <Color x:Key="SuccessDark">#22C55E</Color>
+    <Color x:Key="SuccessContainerLight">#DCFCE7</Color>
+    <Color x:Key="SuccessContainerDark">#14532D</Color>
+
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="WarningLight">#D97706</Color>
+    <Color x:Key="WarningDark">#F59E0B</Color>
+    <Color x:Key="WarningContainerLight">#FEF3C7</Color>
+    <Color x:Key="WarningContainerDark">#78350F</Color>
+
+    <Color x:Key="Danger">#EF4444</Color>
+    <Color x:Key="ErrorLight">#DC2626</Color>
+    <Color x:Key="ErrorDark">#EF4444</Color>
+    <Color x:Key="ErrorContainerLight">#FEE2E2</Color>
+    <Color x:Key="ErrorContainerDark">#7F1D1D</Color>
+
+</ResourceDictionary>

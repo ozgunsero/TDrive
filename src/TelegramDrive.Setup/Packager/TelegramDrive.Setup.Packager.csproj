@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <SetupBuilderCoreDll Condition="'$(SetupBuilderCoreDll)' == ''">D:\SetupBuilder\src\SetupBuilder.Core\bin\Release\net10.0\SetupBuilder.Core.dll</SetupBuilderCoreDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="SetupBuilder.Core">
+      <HintPath>$(SetupBuilderCoreDll)</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

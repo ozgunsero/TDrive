@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TelegramDrive.Mobile.Views.BackupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:TelegramDrive.Mobile.Models"
+    xmlns:vm="clr-namespace:TelegramDrive.Mobile.ViewModels"
+    x:DataType="vm:BackupViewModel"
+    Title="Yedekleme">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- FLOOD_WAIT_X countdown banner -->
+            <Border
+                IsVisible="{Binding IsRateLimited}"
+                BackgroundColor="#26F59E0B"
+                Stroke="{StaticResource Warning}"
+                StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 16"
+                Padding="14">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="{StaticResource Warning}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        HeightRequest="36"
+                        WidthRequest="36"
+                        VerticalOptions="Center">
+                        <Label
+                            Text="!"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource BackgroundDark}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label
+                            Text="Telegram Hız Sınırı (FLOOD_WAIT)"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Warning}" />
+                        <Label
+                            Text="{Binding RateLimitBannerText}"
+                            FontSize="12"
+                            TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Live queue progress card -->
+            <Border
+                IsVisible="{Binding IsBackupRunning}"
+                BackgroundColor="{StaticResource SurfaceDark}"
+                Stroke="{StaticResource Primary}"
+                StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 16"
+                Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            Text="Yedekleme Kuyruğu Aktif"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}" />
+                        <ActivityIndicator
+                            Grid.Column="1"
+                            IsRunning="{Binding IsBackupRunning}"
+                            Color="{StaticResource Primary}"
+                            HeightRequest="18"
+                            WidthRequest="18" />
+                    </Grid>
+                    <Label
+                        Text="{Binding QueueProgressText}"
+                        FontSize="12"
+                        LineBreakMode="TailTruncation"
+                        TextColor="{StaticResource TextPrimary}" />
+                    <ProgressBar
+                        Progress="{Binding QueueProgress}"
+                        ProgressColor="{StaticResource Primary}"
+                        BackgroundColor="{StaticResource SurfaceElevated}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Summary card -->
+            <Border
+                BackgroundColor="{StaticResource SurfaceDark}"
+                Stroke="{StaticResource BorderDark}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label
+                            Grid.Column="0"
+                            Text="Otomatik Bulut Yedekleme"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource SurfaceElevated}"
+                            Stroke="{StaticResource BorderDark}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="10,4"
+                            VerticalOptions="Center">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsEnabled}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#2622C55E" />
+                                    <Setter Property="Stroke" Value="{StaticResource Success}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label
+                                Text="{Binding ScheduleBadgeText}"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextSecondary}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsEnabled}" Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Success}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+                    </Grid>
+                    <Label
+                        Text="{Binding LastBackupSummary}"
+                        FontSize="12"
+                        TextColor="{StaticResource TextSecondary}" />
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        FontSize="12"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Material 3 Constraints card -->
+            <Border
+                BackgroundColor="{StaticResource SurfaceDark}"
+                Stroke="{StaticResource BorderDark}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Yedekleme Koşulları" FontSize="15" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Yalnızca Wi-Fi" FontSize="14" />
+                            <Label Text="Ölçülmemiş ağ bağlantısı gerektirir" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding RequireWifi}"
+                            OnColor="{StaticResource Primary}"
+                            ThumbColor="{StaticResource TextPrimary}" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderDark}" Opacity="0.35" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Yalnızca Şarjdayken" FontSize="14" />
+                            <Label Text="Cihaz şarja takılıyken çalışır" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding RequireCharging}"
+                            OnColor="{StaticResource Primary}"
+                            ThumbColor="{StaticResource TextPrimary}" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderDark}" Opacity="0.35" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Pil %20 Üzerindeyken" FontSize="14" />
+                            <Label Text="Düşük pilde yedeklemeyi erteler" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding RequireBatteryAbove20}"
+                            OnColor="{StaticResource Primary}"
+                            ThumbColor="{StaticResource TextPrimary}" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderDark}" Opacity="0.35" />
+
+                    <Grid ColumnDefinitions="*,140" ColumnSpacing="10">
+                        <Label Grid.Column="0" Text="Hedef Bulut Klasörü" FontSize="14" VerticalOptions="Center" />
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource SurfaceElevated}"
+                            Stroke="{StaticResource BorderDark}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="8,2">
+                            <Entry
+                                Text="{Binding TargetRootFolder}"
+                                BackgroundColor="Transparent"
+                                FontSize="13" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Folder toggles card -->
+            <Border
+                BackgroundColor="{StaticResource SurfaceDark}"
+                Stroke="{StaticResource BorderDark}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Yedeklenecek Cihaz Klasörleri" FontSize="15" FontAttributes="Bold" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Folders}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:BackupFolderOption">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="0,2">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding DisplayName}" FontSize="14" />
+                                        <Label
+                                            Text="{Binding RelativePath}"
+                                            FontSize="11"
+                                            LineBreakMode="MiddleTruncation"
+                                            TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                    <Switch
+                                        Grid.Column="1"
+                                        IsToggled="{Binding IsSelected}"
+                                        OnColor="{StaticResource Primary}"
+                                        ThumbColor="{StaticResource TextPrimary}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Primary Material 3 action buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button
+                    Grid.Column="0"
+                    Text="Şimdi Yedekle"
+                    CornerRadius="22"
+                    BackgroundColor="{StaticResource PrimaryDark}"
+                    Command="{Binding BackupNowCommand}" />
+                <Button
+                    Grid.Column="1"
+                    Text="{Binding ScheduleToggleText}"
+                    CornerRadius="22"
+                    BackgroundColor="{StaticResource SurfaceElevated}"
+                    Command="{Binding ToggleScheduleCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsEnabled}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Danger}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+
+            <Button
+                Text="Ayarları Kaydet"
+                CornerRadius="22"
+                BackgroundColor="{StaticResource SurfaceDark}"
+                BorderColor="{StaticResource BorderDark}"
+                BorderWidth="1"
+                Command="{Binding SaveAndScheduleCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
