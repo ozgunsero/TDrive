@@ -102,13 +102,13 @@ dotnet build TelegramDrive.sln -c Release
 dotnet test TelegramDrive.sln -c Release --no-build
 ```
 
-### Masaüstü Kurulum Paketlerini Oluşturma (`D:\SetupBuilder` ile)
+### Masaüstü Kurulum Paketlerini Oluşturma ([ozgunsero/SetupBuilder](https://github.com/ozgunsero/SetupBuilder) ile)
 ```powershell
 # Online Setup
-.\src\TelegramDrive.Setup\Build-SetupBuilder.ps1 -Mode Online
+.\src\TelegramDrive.Setup\Build-SetupBuilder.ps1 -Mode Online -SetupBuilderRoot "<SetupBuilder-klon-yolu>"
 
 # Offline Setup
-.\src\TelegramDrive.Setup\Build-SetupBuilder.ps1 -Mode Offline
+.\src\TelegramDrive.Setup\Build-SetupBuilder.ps1 -Mode Offline -SetupBuilderRoot "<SetupBuilder-klon-yolu>"
 ```
 
 ### Android İmzalı Release APK Yayınlama
